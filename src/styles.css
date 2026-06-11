@@ -210,3 +210,34 @@ body {
 .lb-pts { font-weight: 800; text-align: right; color: var(--gold); }
 
 .foot { text-align: center; margin-top: 18px; }
+
+/* 대회별 현황판 */
+.tiny { font-size: 11px; }
+.comp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.comp-head h3 { margin: 0; }
+.board-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+.board { border-collapse: collapse; font-size: 12.5px; width: max-content; min-width: 100%; }
+.board th, .board td { padding: 7px 8px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.board thead th { color: var(--muted); font-weight: 600; vertical-align: bottom; }
+.m-col { min-width: 56px; }
+.m-teams { font-size: 15px; line-height: 1.1; }
+.m-vs { color: var(--muted); margin: 0 1px; }
+.m-sub { font-size: 10.5px; margin-top: 3px; }
+.m-sub.open { color: #93c5fd; }
+.m-sub.locked { color: var(--gold); }
+.m-sub.finished { color: var(--safe); font-weight: 700; }
+.sticky-col {
+  position: sticky; left: 0; z-index: 2;
+  background: var(--card);
+  text-align: left !important;
+  min-width: 78px; max-width: 110px;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.name-cell { font-weight: 600; }
+.pts-col { color: var(--gold); }
+.board tbody tr.me .sticky-col { background: #1c2b22; }
+.board tbody tr.me { background: rgba(22, 163, 74, 0.1); }
+.cell.empty { color: #4b5772; }
+.cell.pending { color: var(--accent); }
+.cell.hit { background: rgba(34, 197, 94, 0.18); color: var(--safe); font-weight: 700; }
+.cell.pts { font-weight: 800; color: var(--gold); }

@@ -14,8 +14,9 @@ import type { Match } from "./types";
 import MatchCard from "./components/MatchCard";
 import AdminCreate from "./components/AdminCreate";
 import Leaderboard from "./components/Leaderboard";
+import Competitions from "./components/Competitions";
 
-type Tab = "matches" | "leaderboard";
+type Tab = "matches" | "competitions" | "leaderboard";
 
 export default function App() {
   const myId = getMyId();
@@ -98,6 +99,12 @@ export default function App() {
           경기
         </button>
         <button
+          className={`tab ${tab === "competitions" ? "on" : ""}`}
+          onClick={() => setTab("competitions")}
+        >
+          대회별 현황
+        </button>
+        <button
           className={`tab ${tab === "leaderboard" ? "on" : ""}`}
           onClick={() => setTab("leaderboard")}
         >
@@ -128,6 +135,8 @@ export default function App() {
             ))
           )}
         </>
+      ) : tab === "competitions" ? (
+        <Competitions matches={matches} predictions={predictions} myName={name} now={now} />
       ) : (
         <Leaderboard matches={matches} predictions={predictions} myName={name} />
       )}
